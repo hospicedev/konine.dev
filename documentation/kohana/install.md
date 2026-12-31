@@ -6,7 +6,8 @@ title: Kohana
 
 [!!] Before continuing, make sure you have a web server (like Apache) configured with the following requirements.
 
- - PHP 7.0.21 or newer.
+ - PHP 8.4 or newer (tested on PHP 8.4 and 8.5).
+ - [Multibyte String (mbstring) Extension](https://www.php.net/mbstring)
  - [PHP Short open tag Enabled](http://php.net/manual/en/ini.core.php#ini.short-open-tag)
  - [Iconv Extension](http://php.net/iconv)
  - [Character Type (CTYPE) Extension](http://php.net/ctype)
@@ -17,7 +18,7 @@ title: Kohana
 
 # Download
 
-You can get the latest **stable** release on the [Konine website](https://konine.dev/). This will give you a fully functional application with an `application`, `modules`, and `system` directory.
+You can get the latest **stable** release from the [releases page](https://github.com/hospicedev/konine/releases/latest). This will give you a fully functional application with an `application`, `modules`, and `system` directory.
 
 [!!] You can find information about the file structure on the [Cascading Filesystem](/documentation/kohana/files) page.
 
@@ -82,9 +83,9 @@ Once your install page reports that your environment is set up correctly you nee
 
 The [source code](https://github.com/hospicedev/konine) for Kohana is hosted with [GitHub](http://github.com). To install Kohana using the github source code first you need to install [git](http://git-scm.com/). Visit [http://help.github.com](http://help.github.com) for details on how to install git on your platform.
 
-Use the following command to install Kohana from GitHub:
+Use the following command to install Konine from GitHub, replacing `v3.5.0` with the latest release:
 ~~~
-git clone https://github.com/hospicedev/konine.git .
+git clone --branch v3.5.0 https://github.com/hospicedev/konine.git .
 ~~~
 
 [!!] For more information on installing Kohana using git, see the [Working with Git](/documentation/kohana/tutorials/git) tutorial.
@@ -99,11 +100,11 @@ This keeps your `origin` pointing at Koseven and adds `konine` as a separate rem
 
 ~~~
 git remote add konine https://github.com/hospicedev/konine.git
-git fetch konine
-git merge konine/master
+git fetch konine --no-tags refs/tags/v3.5.0
+git merge FETCH_HEAD
 ~~~
 
-From this point on, run `git pull konine master` whenever you want to pull in the latest maintenance updates.
+Replace `v3.5.0` with the latest release. Repeat the last two commands with a newer tag whenever you want to update.
 
 **Option 2 — Replace origin with Konine**
 
@@ -111,8 +112,8 @@ If you no longer need to reference the Koseven remote, you can point `origin` di
 
 ~~~
 git remote set-url origin https://github.com/hospicedev/konine.git
-git fetch origin
-git merge origin/master
+git fetch origin --no-tags refs/tags/v3.5.0
+git merge FETCH_HEAD
 ~~~
 
-In either case, Konine is backwards compatible with Koseven, so no application changes should be required. Refer to the [Upgrading from Kohana](/documentation/kohana/upgrading-from-kohana) guide if you are coming from Kohana 3.3.x rather than Koseven.
+In either case, check the changes listed in the [upgrading guide](/documentation/kohana/upgrading-from-kohana) before you deploy. Some applications need small changes, for example to replace the removed Mcrypt driver.
